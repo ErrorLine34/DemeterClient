@@ -1,0 +1,10 @@
+/* CSS for NotFound component */
+.missing {
+    text-align: center;
+    padding: 34px 20px;
+}
+
+    .missing p {
+        margin: 12px 0 18px;
+        color: var(--muted);
+    }

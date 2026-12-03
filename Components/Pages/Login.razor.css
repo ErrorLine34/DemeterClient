@@ -1,0 +1,25 @@
+/* CSS for Login component */
+
+h1 {
+    text-align:center;
+}
+
+.note {
+    font-size: 1em;
+    text-align:center;
+}
+
+.authbox .note {
+    margin-bottom: 6px;
+}
+
+.authbox {
+    --auth-links-justify: space-between;
+}
+
+    .authbox ::deep label {
+        display: block;
+        font-weight: 650;
+        font-size: 13px;
+        margin: 15px 0 6px;
+    }

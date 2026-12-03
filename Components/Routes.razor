@@ -1,6 +1,15 @@
 ﻿<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFound)">
     <Found Context="routeData">
-        <RouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)" />
+        <RouteView RouteData="routeData" DefaultLayout="@GetLayout(routeData.PageType)" />
         <FocusOnNavigate RouteData="routeData" Selector="h1" />
     </Found>
 </Router>
+
+@code {
+    // Select the presentation layout only; every route remains public as before.
+    private static Type GetLayout(Type page) =>
+        page == typeof(Pages.Login) || page == typeof(Pages.Register) ||
+        page == typeof(Pages.ForgotPassword) || page == typeof(Pages.ResetPassword) ||
+        page == typeof(Pages.EmailConfirmed)
+            ? typeof(Layout.AuthLayout) : typeof(Layout.MainLayout);
+}

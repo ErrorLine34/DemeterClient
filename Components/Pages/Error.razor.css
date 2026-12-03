@@ -1,0 +1,21 @@
+/* CSS for Error component */
+.error {
+    padding: 30px 20px;
+}
+
+    .error h1 {
+        color: var(--removed);
+    }
+
+    .error p {
+        margin: 12px 0;
+    }
+
+    .error small {
+        display: block;
+        overflow-wrap: anywhere;
+    }
+
+    .error .primary {
+        margin-top: 18px;
+    }

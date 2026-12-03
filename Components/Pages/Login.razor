@@ -1,31 +1,99 @@
 ﻿@page "/login"
+@using System.ComponentModel.DataAnnotations
+@using Demeter.Client.Services
+@using Demeter.Client.Validation
+@inject AuthService Auth
+@inject NavigationManager Navigation
 
-<h3>Login</h3>
+<PageTitle>Sign in</PageTitle>
 
-<form method="post" action="/login">
-    <div class="form-group">
-        <label for="identifier">Username or Email</label>
-        <input type="text"
-               class="form-control"
-               id="identifier"
-               name="identifier"
-               autocomplete="username"
-               required />
-    </div>
+<div class="authbox">
 
-    <div class="form-group">
+    <h1>Sign in</h1>
+    <p class="note">@(ReturnUrl is not null ? "Sign in to continue" : "Welcome back!")</p>
+
+    <EditForm Model="Input" FormName="login" OnValidSubmit="SignInUser" class="authform">
+
+        <DataAnnotationsValidator />
+
+        <label for="identifier">Email or Username</label>
+        <InputText id="identifier" class="field" @bind-Value="Input!.Identifier" type="text" autocomplete="username" />
+        <ValidationMessage For="() => Input.Identifier" class="form-control" />
+
         <label for="password">Password</label>
-        <input type="password"
-               class="form-control"
-               id="password"
-               name="password"
-               autocomplete="current-password"
-               required />
+        <InputText id="password" class="field" @bind-Value="Input!.Password" type="password" autocomplete="current-password" />
+        <ValidationMessage For="() => Input.Password" class="form-control" />
+
+        @if (error is not null)
+        {
+            <p class="auth" role="alert">@error</p>
+        }
+
+        <button class="primary wide" type="submit" disabled="@busy">Sign in</button>
+
+    </EditForm>
+
+    <div class="formrow authlinks">
+        <a class="contentLink" href="/Forgot-Password">Forgot your password?</a>
+        <a class="contentLink" href="/Register">Don't have an account?</a>
     </div>
 
-    <button type="submit">Log in</button>
-</form>
+</div>
 
 @code {
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    [SupplyParameterFromForm(FormName = "login")]
+    private InputModel? Input { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Input ??= new InputModel();
+    }
+
+    private string? error;
+    private bool busy;
+
+    private async Task SignInUser()
+    {
+        busy = true;
+        error = null;
+
+        try
+        {
+            // Most stuff is auth server sided
+            var result = await Auth.LoginAsync(Input!.Identifier.Trim(), Input.Password);
+
+            if (!result.Succeeded)
+            {
+                error = result.Error;
+                return;
+            }
+
+            // Only follow local return URLs, never an arbitrary address.
+            var target = ReturnUrl is not null && ReturnUrl.StartsWith('/') && !ReturnUrl.StartsWith("//")
+                ? ReturnUrl
+                : "/";
+            Navigation.NavigateTo(target);
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    private sealed class InputModel
+    {
+        [Required(ErrorMessage = "Email or username is required.")]
+        [StringLength(254)]
+        [Identifier(ErrorMessage = "Enter a valid email address, like name@example.com, or a valid username.")]
+        public string Identifier { get; set; } = "";
+
+        [Required(ErrorMessage = "Enter your password.")]
+        [StringLength(128)]
+        public string Password { get; set; } = "";
+    }
 
 }

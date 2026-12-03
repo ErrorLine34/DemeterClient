@@ -1,23 +1,130 @@
 ﻿@page "/register"
+@using System.ComponentModel.DataAnnotations
+@using Demeter.Client.Services
+@inject AuthService Auth
 
-<h3>Register</h3>
+<PageTitle>Create your account</PageTitle>
 
-<form method="post" action="/register">
-    <div class="form-group">
-        <label for="username">Username</label>
-        <input type="text" class="form-control" id="username" name="username" required />
-    </div>
-    <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" class="form-control" id="email" name="email" required />
-    </div>
-    <div class="form-group">
-        <label for="password">Password</label>
-        <input type="password" class="form-control" id="password" name="password" required />
-    </div>
-    <button type="submit" class="btn btn-primary">Register</button>
-</form>
+<div class="authbox">
+
+    @if (done && Input is not null)
+    {
+        <h1>Check your email</h1>
+        <p class="note">Confirmation link has been sent to <strong>@Input.Email.Trim()</strong>. Open it to finish setting up your account.</p>
+        <div class="formrow authlinks">
+            <a class="contentLink" href="/login">Back to sign in</a>
+        </div>
+    }
+    else
+    {
+        <h1>Create your account</h1>
+
+        <EditForm Model="Input" FormName="register" OnValidSubmit="RegisterUser" class="authform">
+
+            <DataAnnotationsValidator />
+
+            <label class="formlabel" for="ru">Username</label>
+            <InputText id="ru" class="field" @bind-Value="Input!.Username" autocomplete="username" maxlength="30" />
+            <ValidationMessage For="() => Input.Username" class="ferr" />
+            @if (result?.FieldError("Username") is { } usernameError)
+            {
+                <p class="ferr">@usernameError</p>
+            }
+
+            <label class="formlabel" for="rn">Display name (optional)</label>
+            <InputText id="rn" class="field" @bind-Value="Input.DisplayName" autocomplete="name" maxlength="25" />
+            <ValidationMessage For="() => Input.DisplayName" class="ferr" />
+
+            <label class="formlabel" for="re">Email</label>
+            <InputText id="re" class="field" @bind-Value="Input.Email" type="email" autocomplete="email" />
+            <ValidationMessage For="() => Input.Email" class="ferr" />
+            @if (result?.FieldError("Email") is { } emailError)
+            {
+                <p class="ferr">@emailError</p>
+            }
+
+            <label class="formlabel" for="rp">Password</label>
+            <InputText id="rp" class="field" @bind-Value="Input.Password" type="password" autocomplete="new-password" />
+            <ValidationMessage For="() => Input.Password" class="ferr" />
+            @if (result?.FieldError("Password") is { } passwordError)
+            {
+                <p class="ferr">@passwordError</p>
+            }
+
+            <label class="check">
+                <InputCheckbox @bind-Value="Input.Terms" />
+                I agree to the community rules and privacy notice.
+            </label>
+            <ValidationMessage For="() => Input.Terms" class="ferr" />
+
+            @if (result?.Error is { } error)
+            {
+                <p class="autherr" role="alert">@error</p>
+            }
+
+            <button class="primary wide" type="submit" disabled="@busy">Create account</button>
+
+        </EditForm>
+
+        <div class="formrow authlinks">
+            <a class="contentLink" href="/login">Already have an account?</a>
+        </div>
+    }
+
+</div>
 
 @code {
+
+    [SupplyParameterFromForm(FormName = "register")]
+    private InputModel? Input { get; set; }
+
+    protected override void OnInitialized()
+    {
+        Input ??= new InputModel();
+    }
+
+    private ApiResult? result;
+    private bool busy;
+    private bool done;
+
+    private async Task RegisterUser()
+    {
+        busy = true;
+        try
+        {
+            var displayName = string.IsNullOrWhiteSpace(Input!.DisplayName) ? null : Input.DisplayName.Trim();
+            result = await Auth.RegisterAsync(Input.Username.Trim(), Input.Email.Trim(), Input.Password, displayName);
+            done = result.Succeeded;
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    // Shape checks for instant feedback only
+    private sealed class InputModel
+    {
+        [Required(ErrorMessage = "Choose a username.")]
+        [StringLength(30, MinimumLength = 6, ErrorMessage = "Use 6 to 30 characters.")]
+        [RegularExpression("^[a-z0-9]{3}[a-z0-9_-]*$",
+            ErrorMessage = "Start with 3 lowercase letters or digits; after that you can also use - or _.")]
+        public string Username { get; set; } = "";
+
+        [StringLength(25, ErrorMessage = "Use 25 characters or fewer.")]
+        public string? DisplayName { get; set; }
+
+        [Required(ErrorMessage = "Enter your email address.")]
+        [EmailAddress(ErrorMessage = "Enter a valid email address, like name@example.com.")]
+        [StringLength(254)]
+        public string Email { get; set; } = "";
+
+        [Required(ErrorMessage = "Choose a password.")]
+        [StringLength(128, ErrorMessage = "Use 128 characters or fewer.")]
+        public string Password { get; set; } = "";
+
+        [Range(typeof(bool), "true", "true", ErrorMessage = "Accept the community rules to continue.")]
+        public bool Terms { get; set; }
+    }
 
 }

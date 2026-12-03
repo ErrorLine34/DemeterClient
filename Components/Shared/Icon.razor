@@ -1,0 +1,44 @@
+﻿<span class="icon material-symbols-outlined" aria-hidden="true">@Glyph</span>
+@code
+{
+    // I'm too lazy to go thru all the files and change the names so this is just a lazy file.
+    // A name not listed here is passed through as-is, a Material name also works directly.
+    private static readonly Dictionary<string, string> Glyphs = new()
+    {
+        ["leaf"] = "eco",
+        ["search"] = "search",
+        ["chevron"] = "chevron_right",
+        ["moon"] = "dark_mode",
+        ["sun"] = "light_mode",
+        ["home"] = "home",
+        ["compass"] = "explore",
+        ["users"] = "group",
+        ["book"] = "menu_book",
+        ["plus"] = "add",
+        ["bell"] = "notifications",
+        ["up"] = "arrow_upward",
+        ["down"] = "arrow_downward",
+        ["comment"] = "chat_bubble",
+        ["award"] = "workspace_premium",
+        ["bookmark"] = "bookmark",
+        ["share"] = "share",
+        ["back"] = "arrow_back",
+        ["more"] = "more_horiz",
+        ["flame"] = "local_fire_department",
+        ["bread"] = "bakery_dining",
+        ["pot"] = "skillet",
+        ["pizza"] = "local_pizza",
+        ["heart"] = "favorite",
+        ["check"] = "check",
+        ["close"] = "close",
+        ["play"] = "play_arrow",
+        ["settings"] = "settings",
+        ["clock"] = "schedule",
+        ["edit"] = "edit",
+        ["photo"] = "image",
+    };
+
+    [Parameter, EditorRequired] public string Name { get; set; } = "book";
+
+    private string Glyph => Glyphs.TryGetValue(Name, out var glyph) ? glyph : Name;
+}

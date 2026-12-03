@@ -1,0 +1,20 @@
+/* CSS for Register component */
+.authbox .check {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.authbox ::deep .check input {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    margin: 0;
+    accent-color: var(--accent);
+}
+
+.authbox {
+    --auth-links-justify: center;
+}

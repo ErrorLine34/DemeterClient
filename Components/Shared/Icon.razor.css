@@ -1,0 +1,11 @@
+/* CSS for Icon component (Material Symbols icon font) */
+.icon {
+    font-size: 19px;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    overflow: hidden;
+    flex: none;
+    user-select: none;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0;
+}

@@ -1,0 +1,33 @@
+﻿@page "/email-confirmed"
+
+<PageTitle>Confirm your email</PageTitle>
+
+<div class="authbox">
+
+    @* The server checks the emailed link and redirects here with ?status=success or ?status=invalid. *@
+    @if (string.Equals(Status, "success", StringComparison.OrdinalIgnoreCase))
+    {
+        <h1>Email confirmed</h1>
+        <p class="note" role="status">Thanks, your email address is confirmed.</p>
+        <div class="formrow authlinks">
+            <a class="contentLink" href="/login">Sign in</a>
+        </div>
+    }
+    else
+    {
+        <h1>Link not valid</h1>
+        <p class="autherr" role="alert">This confirmation link is invalid or has expired.</p>
+        <p class="note">Sign in and we can send you a new one.</p>
+        <div class="formrow authlinks">
+            <a class="contentLink" href="/login">Sign in</a>
+        </div>
+    }
+
+</div>
+
+@code {
+
+    [SupplyParameterFromQuery]
+    private string? Status { get; set; }
+
+}

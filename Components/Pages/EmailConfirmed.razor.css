@@ -1,0 +1,8 @@
+/* CSS for EmailConfirmed component */
+.authbox .note {
+    margin-top: 10px;
+}
+
+.authbox {
+    --auth-links-margin: 20px;
+}

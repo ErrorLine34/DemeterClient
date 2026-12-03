@@ -1,0 +1,93 @@
+﻿@using System.Security.Claims
+@using Microsoft.AspNetCore.Components.Authorization
+
+<header class="top">
+    <a class="brand" href="/" aria-label="Demeter home">
+        <span class="mark"><Icon Name="leaf" /></span>
+        <span>
+            demeter<span class="dot">.</span>
+        </span>
+    </a>
+
+    <form class="search"
+          method="get"
+          action="/explore"
+          role="search">
+        <Icon Name="search" />
+        <input name="q"
+               aria-label="Search Demeter"
+               placeholder="Search"
+               value="@Query" />
+        <button type="submit" aria-label="Search">
+            <Icon Name="chevron" />
+        </button>
+    </form>
+
+    <div class="topactions">
+        <button class="circle theme-toggle"
+                type="button"
+                data-theme-toggle
+                aria-label="Switch color theme"
+                title="Switch color theme">
+            <span class="theme-light"><Icon Name="moon" /></span>
+            <span class="theme-dark"><Icon Name="sun" /></span>
+        </button>
+
+        <AuthorizeView>
+            <Authorized>
+                <details class="user-menu">
+                    <summary class="user-avatar" aria-label="Account menu" title="Account menu">
+                        @GetInitials(context.User)
+                    </summary>
+
+                    <div class="user-menu-dropdown">
+                        <a class="menu-item" href="/profile">Profile</a>
+
+                        <form method="post" action="/logout">
+                            <AntiforgeryToken />
+                            <button class="menu-item" type="submit">Sign out</button>
+                        </form>
+                    </div>
+                </details>
+            </Authorized>
+
+            <NotAuthorized>
+                <a class="secondary signin" href="/login">
+                    Sign in
+                </a>
+
+                <a class="primary signup" href="/register">
+                    Sign up
+                </a>
+            </NotAuthorized>
+        </AuthorizeView>
+    </div>
+</header>
+
+@code {
+    [CascadingParameter]
+    private HttpContext? HttpContext { get; set; }
+
+    private string? Query =>
+        HttpContext?.Request.Query["q"].ToString();
+
+    // Prefer the display name, falls back to the username when it is blank
+    private static string GetInitials(ClaimsPrincipal user)
+    {
+        var name = user.FindFirst("DisplayName")?.Value;
+        if (string.IsNullOrWhiteSpace(name))
+            name = user.Identity?.Name;
+
+        if (string.IsNullOrWhiteSpace(name))
+            return "?";
+
+        var words = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+        return words.Length switch
+        {
+            0 => "?",
+            1 => new string(words[0].Take(2).ToArray()).ToUpper(),
+            _ => $"{words[0][0]}{words[1][0]}".ToUpper()
+        };
+    }
+}

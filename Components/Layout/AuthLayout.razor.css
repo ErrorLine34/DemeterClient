@@ -1,0 +1,83 @@
+/* CSS for AuthLayout component */
+.auth-layout {
+    width: min(100% - 24px, 440px);
+    margin: 44px auto 60px;
+}
+
+.skip {
+    position: fixed;
+    left: 12px;
+    top: -70px;
+    background: var(--accent);
+    color: var(--on-accent);
+    padding: 12px 18px;
+    border-radius: 8px;
+    z-index: 40;
+}
+
+    .skip:focus {
+        top: 10px;
+    }
+
+@media (max-width: 700px) {
+    .auth-layout {
+        margin-top: 24px;
+    }
+}
+
+.auth-layout ::deep .authbox {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+    .auth-layout ::deep .authbox h1 {
+        font-size: 28px;
+        margin-bottom: 6px;
+    }
+
+    .auth-layout ::deep .authbox .wide {
+        width: 100%;
+        margin-top: 18px;
+    }
+
+    .auth-layout ::deep .authbox .autherr,
+    .auth-layout ::deep .authbox .auth {
+        color: var(--removed);
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 12px;
+        border: 1px solid var(--removed);
+        border-radius: 8px;
+        padding: 10px 12px;
+        background: color-mix( in srgb, var(--removed) 8%, var(--surface));
+        overflow-wrap: anywhere;
+    }
+
+    .auth-layout ::deep .authbox .authlinks {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: var(--auth-links-justify, space-between);
+        gap: 10px;
+        margin-top: var(--auth-links-margin, 16px);
+    }
+
+        .auth-layout ::deep .authbox .authlinks a {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            text-underline-offset: 3px;
+        }
+
+            .auth-layout ::deep .authbox .authlinks a:hover {
+                text-decoration: underline;
+            }
+
+@media (max-width: 700px) {
+    .auth-layout ::deep .authbox {
+        padding: 20px;
+    }
+}

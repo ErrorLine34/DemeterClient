@@ -1,30 +1,25 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Demeter.Client</a>
-    </div>
-</div>
+﻿<nav aria-label="Main navigation" class="navigation">
+    <NavLink href="/" Match="NavLinkMatch.All">
+        <Icon Name="home" />Home
+    </NavLink>
+    <NavLink href="/explore">
+        <Icon Name="compass" />Explore
+    </NavLink>
+    <NavLink href="/groups">
+        <Icon Name="users" />Communities
+    </NavLink>
+    <NavLink href="/kitchen">
+        <Icon Name="book" />My kitchen
+    </NavLink>
+</nav>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+<div class="line"></div>
+<h2 class="sectionlabel">Discover communities</h2>
 
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
+<nav class="groupnav" aria-label="Discover communities">
+</nav>
 
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
-    </nav>
-</div>
-
+<div class="line"></div>
+<p class="footnote">
+    Good food grows together.<br />
+</p>

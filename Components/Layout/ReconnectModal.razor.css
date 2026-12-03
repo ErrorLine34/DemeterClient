@@ -7,21 +7,29 @@
     display: none;
 }
 
-#components-reconnect-modal.components-reconnect-show .components-reconnect-first-attempt-visible,
-#components-reconnect-modal.components-reconnect-show .components-rejoining-animation,
-#components-reconnect-modal.components-reconnect-paused .components-pause-visible,
-#components-reconnect-modal.components-reconnect-resume-failed .components-resume-failed-visible,
+#components-reconnect-modal.components-reconnect-show
+.components-reconnect-first-attempt-visible,
+#components-reconnect-modal.components-reconnect-show
+.components-rejoining-animation,
+#components-reconnect-modal.components-reconnect-paused
+.components-pause-visible,
+#components-reconnect-modal.components-reconnect-resume-failed
+.components-resume-failed-visible,
 #components-reconnect-modal.components-reconnect-retrying,
-#components-reconnect-modal.components-reconnect-retrying .components-reconnect-repeated-attempt-visible,
-#components-reconnect-modal.components-reconnect-retrying .components-rejoining-animation,
+#components-reconnect-modal.components-reconnect-retrying
+.components-reconnect-repeated-attempt-visible,
+#components-reconnect-modal.components-reconnect-retrying
+.components-rejoining-animation,
 #components-reconnect-modal.components-reconnect-failed,
-#components-reconnect-modal.components-reconnect-failed .components-reconnect-failed-visible {
+#components-reconnect-modal.components-reconnect-failed
+.components-reconnect-failed-visible {
     display: block;
 }
 
 
 #components-reconnect-modal {
-    background-color: white;
+    background-color: var(--surface);
+    color: var(--ink);
     width: 20rem;
     margin: 20vh auto;
     padding: 2rem;
@@ -31,20 +39,18 @@
     opacity: 0;
     transition: display 0.5s allow-discrete, overlay 0.5s allow-discrete;
     animation: components-reconnect-modal-fadeOutOpacity 0.5s both;
-    &[open]
-
-{
-    animation: components-reconnect-modal-slideUp 1.5s cubic-bezier(.05, .89, .25, 1.02) 0.3s, components-reconnect-modal-fadeInOpacity 0.5s ease-in-out 0.3s;
-    animation-fill-mode: both;
 }
 
-}
+    #components-reconnect-modal[open] {
+        animation: components-reconnect-modal-slideUp 1.5s cubic-bezier(.05, .89, .25, 1.02) 0.3s, components-reconnect-modal-fadeInOpacity 0.5s ease-in-out 0.3s;
+        animation-fill-mode: both;
+    }
 
-#components-reconnect-modal::backdrop {
-    background-color: rgba(0, 0, 0, 0.4);
-    animation: components-reconnect-modal-fadeInOpacity 0.5s ease-in-out;
-    opacity: 1;
-}
+    #components-reconnect-modal::backdrop {
+        background-color: rgba(0, 0, 0, 0.4);
+        animation: components-reconnect-modal-fadeInOpacity 0.5s ease-in-out;
+        opacity: 1;
+    }
 
 @keyframes components-reconnect-modal-slideUp {
     0% {
@@ -90,18 +96,18 @@
 
 #components-reconnect-modal button {
     border: 0;
-    background-color: #6b9ed2;
-    color: white;
+    background-color: var(--accent);
+    color: var(--on-accent);
     padding: 4px 24px;
     border-radius: 4px;
 }
 
     #components-reconnect-modal button:hover {
-        background-color: #3b6ea2;
+        background-color: color-mix(in srgb, var(--accent) 89%, var(--ink));
     }
 
     #components-reconnect-modal button:active {
-        background-color: #6b9ed2;
+        background-color: var(--accent);
     }
 
 .components-rejoining-animation {
@@ -112,7 +118,7 @@
 
     .components-rejoining-animation div {
         position: absolute;
-        border: 3px solid #0087ff;
+        border: 3px solid var(--accent);
         opacity: 1;
         border-radius: 50%;
         animation: components-rejoining-animation 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
